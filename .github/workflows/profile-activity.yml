@@ -1,0 +1,80 @@
+name: Refresh developer dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * *"
+
+# Only the publishing job needs write access.
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-dashboard
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout profile
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Refresh statistics from GitHub API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_stats.py
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/contribution-snake-light.svg?palette=github-light&color_snake=#0891b2&color_dots=#ebedf0,#a5e7ee,#55c8d8,#0b9ab1,#176478
+            assets/contribution-snake-dark.svg?palette=github-dark&color_snake=#67e8f9&color_dots=#161f31,#234b66,#26789b,#25a9c5,#67e8f9
+
+      - name: Collect generated graphics
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-dashboard
+          path: |
+            assets/github-stats.svg
+            assets/contribution-snake-light.svg
+            assets/contribution-snake-dark.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Download generated graphics
+        uses: actions/download-artifact@v4
+        with:
+          name: generated-dashboard
+          path: assets
+
+      - name: Commit dashboard updates
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-stats.svg assets/contribution-snake-light.svg assets/contribution-snake-dark.svg
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile dashboard"
+          git push

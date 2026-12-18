@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 200" role="img" aria-label="My AI Assistant">
+    <title>My AI Assistant — Python desktop automation</title>
+    <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#101b30"/><stop offset="1" stop-color="#0b1323"/></linearGradient></defs>
+    <rect x="1" y="1" width="568" height="198" rx="17" fill="url(#g)" stroke="#31455f" stroke-width="2"/>
+    <path d="M18 3H165" stroke="#a5b4fc" stroke-width="3" stroke-linecap="round"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <rect x="484" y="23" width="60" height="60" rx="14" fill="#16283c" stroke="#31455f"/>
+      <g transform="translate(484 23)" fill="none" stroke="#a5b4fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19h38v30H11z M30 9v10 M26 9h8 M20 29h3 M37 29h3 M22 39h16 M5 27v12 M55 27v12"/></g>
+      <text x="26" y="55" fill="#f0f5ff" font-weight="700" font-size="30">My AI Assistant</text>
+      <text x="27" y="82" fill="#a5b4fc" font-size="15" font-weight="600">Python desktop automation</text>
+      <text x="27" y="112" fill="#afc0d6" font-size="17">An assistant for automating everyday</text>
+      <text x="27" y="134" fill="#afc0d6" font-size="17">computer tasks.</text>
+      <rect x="26" y="153" width="63.6" height="26" rx="6" fill="#1a2a3f" stroke="#32455d"/><text x="34" y="171" fill="#d7e4f5" font-size="12.5" font-weight="600">Python</text><rect x="97.6" y="153" width="96.0" height="26" rx="6" fill="#1a2a3f" stroke="#32455d"/><text x="105.6" y="171" fill="#d7e4f5" font-size="12.5" font-weight="600">Automation</text>
+      <text x="539" y="171" text-anchor="end" fill="#a5b4fc" font-size="20">↗</text>
+    </g>
+    </svg>

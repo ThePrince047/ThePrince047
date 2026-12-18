@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 200" role="img" aria-label="SecureChat">
+    <title>SecureChat — Real-time web communications</title>
+    <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#101b30"/><stop offset="1" stop-color="#0b1323"/></linearGradient></defs>
+    <rect x="1" y="1" width="568" height="198" rx="17" fill="url(#g)" stroke="#31455f" stroke-width="2"/>
+    <path d="M18 3H165" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <rect x="484" y="23" width="60" height="60" rx="14" fill="#16283c" stroke="#31455f"/>
+      <g transform="translate(484 23)" fill="none" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11h39v28H25L13 49V39H8z M18 22h19 M18 29h12"/></g>
+      <text x="26" y="55" fill="#f0f5ff" font-weight="700" font-size="30">SecureChat</text>
+      <text x="27" y="82" fill="#c4b5fd" font-size="15" font-weight="600">Real-time web communications</text>
+      <text x="27" y="112" fill="#afc0d6" font-size="17">Chat rooms, presence, typing indicators</text>
+      <text x="27" y="134" fill="#afc0d6" font-size="17">and WebRTC call signaling.</text>
+      <rect x="26" y="153" width="55.5" height="26" rx="6" fill="#1a2a3f" stroke="#32455d"/><text x="34" y="171" fill="#d7e4f5" font-size="12.5" font-weight="600">React</text><rect x="89.5" y="153" width="87.9" height="26" rx="6" fill="#1a2a3f" stroke="#32455d"/><text x="97.5" y="171" fill="#d7e4f5" font-size="12.5" font-weight="600">Socket.io</text><rect x="185.39999999999998" y="153" width="63.6" height="26" rx="6" fill="#1a2a3f" stroke="#32455d"/><text x="193.39999999999998" y="171" fill="#d7e4f5" font-size="12.5" font-weight="600">WebRTC</text>
+      <text x="539" y="171" text-anchor="end" fill="#c4b5fd" font-size="20">↗</text>
+    </g>
+    </svg>
